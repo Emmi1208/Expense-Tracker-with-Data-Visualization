@@ -1,0 +1,44 @@
+import csv
+import matplotlib.pyplot as plt
+
+# File to store expenses
+filename = "expenses.csv"
+
+# Add expense
+def add_expense(amount, category):
+    with open(filename, "a", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow([amount, category])
+    print("Expense added successfully ✅")
+
+# Show all expenses
+def show_expenses():
+    with open(filename, "r") as file:
+        reader = csv.reader(file)
+        print("\n--- All Expenses ---")
+        for row in reader:
+            print(f"Amount: ₹{row[0]} | Category: {row[1]}")
+
+# Show chart
+def show_chart():
+    categories = {}
+    with open(filename, "r") as file:
+        reader = csv.reader(file)
+        for row in reader:
+            amount = float(row[0])
+            category = row[1]
+            categories[category] = categories.get(category, 0) + amount
+
+    plt.bar(categories.keys(), categories.values())
+    plt.title("Expense Tracker")
+    plt.xlabel("Category")
+    plt.ylabel("Amount Spent (₹)")
+    plt.show()
+
+# Example usage
+add_expense(200, "Food")
+add_expense(500, "Shopping")
+add_expense(100, "Transport")
+
+show_expenses()
+show_chart()
